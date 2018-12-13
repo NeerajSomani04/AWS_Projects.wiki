@@ -19,4 +19,17 @@ if you connected properly you can run any eligible command to work on ec2.
  
 Will check soon how to connect to EC2 using specific User - Access key ID/ secrete access key
 
+### how to create a custom AMI 
+
+1. First launch an EC2 instance with most suitable already available AMI.
+2. install http and php web server to the EC2
+3. to create a php page, we need to add ec2-user to apache group, so that php  page should be added to apache webserver
+sudo usermod -a -G apache ec2-user
+4. below command will change the permission of the page at specified location for the specified user, so that this user now can add specific page to the server.
+sudo chown -R ec2-user:apache /var/www
+5. By running below command we can configure a php page under html:
+echo "<?php phpinfo(); ?>" > /var/www/html/phpinfo.php 
+6. Now, on the browser type, ip-address/phpinfo.php . and it will launch default php page
+7. now select the instance and under the actions tab, select create image for the instance. this option will create an AMI for EC2 instnace and this will be specific to 
+
 
