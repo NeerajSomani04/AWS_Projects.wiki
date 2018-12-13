@@ -30,6 +30,9 @@ sudo chown -R ec2-user:apache /var/www
 5. By running below command we can configure a php page under html:
 echo "<?php phpinfo(); ?>" > /var/www/html/phpinfo.php 
 6. Now, on the browser type, ip-address/phpinfo.php . and it will launch default php page
-7. now select the instance and under the actions tab, select create image for the instance. this option will create an AMI for EC2 instnace and this will be specific to 
+7. now select the instance and under the actions tab, select create image for the instance. this option will create an AMI for EC2 instnace and this will be specific to region where we created image. we can copy this image to use in any other region.
+8. This image is now aailable in myAMI and custom AMI tab of launch instance section. we can use it to launch our new instances.
+
+
 
 
