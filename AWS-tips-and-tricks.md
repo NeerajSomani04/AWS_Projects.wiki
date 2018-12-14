@@ -33,6 +33,22 @@ echo "<?php phpinfo(); ?>" > /var/www/html/phpinfo.php
 7. now select the instance and under the actions tab, select create image for the instance. this option will create an AMI for EC2 instnace and this will be specific to region where we created image. we can copy this image to use in any other region.
 8. This image is now aailable in myAMI and custom AMI tab of launch instance section. we can use it to launch our new instances.
 
+Create VPC from Scratch -->
+1. We can just create VPC based on any given CIDR block range. means give IP range for VPC to communicate within.
+2. "Tenancy" option in the VPC will allow us to create a dedicated VPC or default VPC.
+3. then we can create an Internet Gateway and attach it to earlier created VPC.
+Below is CLI command for doing the same:
+aws ec2 attach-internet-gateway --vpc-id "vpc-026ccc403bbe72977" --internet-gateway-id "igw-020afc757cff1c452" --region us-east-1
+4. Now need to create subnet. Subnet requires fields are VPC, AZ and CIDR block range.
+5. There will always be a default route table but we should never use that and never touch that. Create new one for our use.
+6. Create 2 Route table, one public and one private. Connect public route table with IGW.
+one subnet can be associated with only one Route table. by default all subnet are associated with default route table, until they explicitly get associated with other route table.
+--> to attach IGW to public route table we need to add a new route in the public route table. This route requires destination CIDR (0.0.0.0/0) which means any IP address over the internet and target will be IGW that we created earlier. Means, traffic that targeted from or to IGW can be from or to any destination.
+7. Now security feature of VPC --> Security Group (Stateful) and NACL (Stateless).
+   Security Group (Stateful) --> means, any incoming allowed traffic will be automatically allowed to go out. States are maintained for each request. Its a best practice to leave default security group and create new SG as needed.
+   NACL (Stateless) --> states are not maintained for each request and hence requires ALLOW and DENY both rules in the table. Its a best practice to leave default NACL and create new NACL as needed.
 
+--> why we have one common SG created across all public subnet or instances inside public subnet. because usually we deploy our application with auto-scaling feature enabled. which allows any request to go to any available instances. and hence SG can allow traffic to any instance/subnet.
+--> but for private subnet we usually run back-end services and hence those require specific Security rules and hence separate SG is required for each private subnet.
 
 
