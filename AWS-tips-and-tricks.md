@@ -33,6 +33,18 @@ echo "<?php phpinfo(); ?>" > /var/www/html/phpinfo.php
 7. now select the instance and under the actions tab, select create image for the instance. this option will create an AMI for EC2 instnace and this will be specific to region where we created image. we can copy this image to use in any other region.
 8. This image is now aailable in myAMI and custom AMI tab of launch instance section. we can use it to launch our new instances.
 
+## Need to learn about EC2 placement groups??
+Placement groups helps If you are designing an application that requires fast (10 - 25Gbps), low-latency connections between EC2 instances, what EC2 feature should you use?
+
+Which feature of Intel processors help to encrypt data without significant impact on performance?
+Answer: AES-NI provide hardware acceleration of encryption.
+
+TSX -->
+Turbo Boost -->
+Advanced Vector Extensions (AVX) --> allow the CPU to perform faster when crunching large amounts of floating point data, such as scientific simulations.
+
+EFS now allows you to instantly provision the throughput required 
+
 Create VPC from Scratch -->
 1. We can just create VPC based on any given CIDR block range. means give IP range for VPC to communicate within.
 2. "Tenancy" option in the VPC will allow us to create a dedicated VPC or default VPC.
